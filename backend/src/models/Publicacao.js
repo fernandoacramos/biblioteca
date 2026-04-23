@@ -56,5 +56,11 @@ class Publicacao {
     ]);
     return resultado.affectedRows > 0;
   }
+
+  static async excluir(id) {
+      const sql = 'DELETE FROM publicacoes WHERE id_publicacao = ?';
+      const [resultado] = await db.query(sql, [id]);
+  return resultado.affectedRows > 0;
+}
 }
 module.exports = Publicacao;

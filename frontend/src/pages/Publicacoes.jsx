@@ -12,6 +12,7 @@ export default function Publicacoes() {
     const [mostrarFormulario, setMostrarFormulario] = useState(false);
     
     const [formData, setFormData] = useState({
+        id_publicacao: null,
         titulo: '',
         id_autor: '',
         id_genero: '', 
@@ -25,6 +26,40 @@ export default function Publicacoes() {
         qtd_total: 1,
         observacoes: ''
     });
+
+    const handleEdit = (pub) => {
+    setFormData({
+        id_publicacao: pub.id_publicacao,
+        titulo: pub.titulo,
+        id_autor: pub.id_autor,
+        id_genero: pub.id_genero,
+        id_localizacao: pub.id_localizacao,
+        isbn: pub.isbn || '',
+        editora: pub.editora || '',
+        ano_publicacao: pub.ano_publicacao || '',
+        num_paginas: pub.num_paginas || '',
+        tipo_documento: pub.tipo_documento || 'Livro',
+        status: pub.status || 'Disponível',
+        qtd_total: pub.qtd_total || 1,
+        observacoes: pub.observacoes || ''
+    });
+
+    setMostrarFormulario(true);
+};
+
+const handleDelete = async (id) => {
+    if (!confirm('Deseja excluir esta publicação?')) return;
+
+    try {
+        await api.delete(`/publicacoes/${id}`);
+        carregarDados();
+    } catch (err) {
+        console.error(err);
+        alert('Erro ao excluir');
+    }
+};
+
+
     
     useEffect(() => { carregarDados(); }, []);
 
@@ -39,40 +74,74 @@ export default function Publicacoes() {
         } finally { setLoading(false); }
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setIsSubmitting(true);
-        try {
-            const payload = {
-                ...formData,
-                id_autor: Number(formData.id_autor),
-                id_genero: Number(formData.id_genero),
-                id_localizacao: Number(formData.id_localizacao),
-                qtd_total: Number(formData.qtd_total),
-                ano_publicacao: formData.ano_publicacao ? Number(formData.ano_publicacao) : null,
-                num_paginas: formData.num_paginas ? Number(formData.num_paginas) : 0
-            };
+   const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
 
-            if (formData.id_publicacao) await api.put(`/publicacoes/${formData.id_publicacao}`, payload);
-            else await api.post('/publicacoes', payload);
-            
-            setMostrarFormulario(false);
-            setFormData({ titulo: '', 
-                        id_autor: '', 
-                        id_genero: '', 
-                        id_localizacao: '', 
-                        isbn: '', 
-                        editora: '', 
-                        ano_publicacao: '', 
-                        num_paginas: '', 
-                        tipo_documento: 'Livro', 
-                        status: 'Disponível', 
-                        qtd_total: 1, 
-                        observacoes: '' });
-            carregarDados();
-        } catch (err) { alert("Erro ao salvar."); }
-        finally { setIsSubmitting(false); }
-    };
+    try {
+        // 🔹 Monta o payload garantindo tipos corretos
+        const payload = {
+            ...formData,
+            id_autor: formData.id_autor ? Number(formData.id_autor) : null,
+            id_genero: formData.id_genero ? Number(formData.id_genero) : null,
+            id_localizacao: formData.id_localizacao ? Number(formData.id_localizacao) : null,
+            qtd_total: formData.qtd_total ? Number(formData.qtd_total) : 1,
+            ano_publicacao: formData.ano_publicacao ? Number(formData.ano_publicacao) : null,
+            num_paginas: formData.num_paginas ? Number(formData.num_paginas) : null
+        };
+
+        // 🔹 Validação básica (mesma regra do backend)
+        if (!payload.titulo || !payload.id_autor || !payload.id_genero || !payload.id_localizacao) {
+            alert('Preencha os campos obrigatórios: Título, Autor, Gênero e Localização.');
+            return;
+        }
+
+        // 🔹 Decide entre INSERT ou UPDATE
+        if (formData.id_publicacao) {
+            // ✏️ UPDATE
+            await api.put(`/publicacoes/${formData.id_publicacao}`, payload);
+        } else {
+            // ➕ INSERT
+            await api.post('/publicacoes', payload);
+        }
+
+        // 🔹 Reset do formulário
+        setFormData({
+            id_publicacao: null,
+            titulo: '',
+            id_autor: '',
+            id_genero: '',
+            id_localizacao: '',
+            isbn: '',
+            editora: '',
+            ano_publicacao: '',
+            num_paginas: '',
+            tipo_documento: 'Livro',
+            status: 'Disponível',
+            qtd_total: 1,
+            observacoes: ''
+        });
+
+        // 🔹 Fecha formulário
+        setMostrarFormulario(false);
+
+        // 🔹 Recarrega lista
+        await carregarDados();
+
+    } catch (err) {
+        console.error('Erro ao salvar:', err);
+
+        // 🔹 Mensagem mais amigável
+        if (err.response?.data?.mensagem) {
+            alert(err.response.data.mensagem);
+        } else {
+            alert('Erro ao salvar publicação.');
+        }
+
+    } finally {
+        setIsSubmitting(false);
+    }
+};
 
     return (
         <div className="p-8 max-w-[1400px] mx-auto space-y-6">

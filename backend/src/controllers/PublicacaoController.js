@@ -27,7 +27,16 @@ exports.atualizarPublicacao = async (req, res) => {
 
 exports.deletarPublicacao = async (req, res) => {
   try {
-    await Publicacao.excluir(req.params.id);
-    res.json({ mensagem: 'Excluído!' });
-  } catch (e) { res.status(500).send(); }
+    const excluido = await Publicacao.excluir(req.params.id);
+
+    if (!excluido) {
+      return res.status(404).json({ mensagem: 'Publicação não encontrada' });
+    }
+
+    res.json({ mensagem: 'Excluído com sucesso!' });
+
+  } catch (e) {
+    console.error('ERRO AO EXCLUIR:', e); // 🔥 ESSENCIAL
+    res.status(500).json({ mensagem: 'Erro no servidor' });
+  }
 };
