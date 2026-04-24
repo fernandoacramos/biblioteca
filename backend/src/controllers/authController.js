@@ -18,6 +18,7 @@ function gerarToken(usuario) {
 // ─────────────────────────────────────────────
 // POST /auth/login
 // Body: { email, senha }
+
 // ─────────────────────────────────────────────
 const login = async (req, res) => {
   try {

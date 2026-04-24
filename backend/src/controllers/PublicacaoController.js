@@ -1,5 +1,6 @@
 const Publicacao = require('../models/Publicacao');
 
+
 exports.listarPublicacoes = async (req, res) => {
   try {
     const dados = await Publicacao.buscarTodas();

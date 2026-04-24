@@ -1,5 +1,6 @@
 const Localizacao = require('../models/Localizacao');
 
+
 // Listar todas
 exports.listarLocalizacao = async (req, res) => {
   try {

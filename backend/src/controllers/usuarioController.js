@@ -2,6 +2,7 @@
 // que conversam diretamente com o banco de dados MySQL.
 const Usuario = require('../models/Usuario');
 
+
 // ==========================================
 // 1. LISTAR USUÁRIOS (GET)
 // ==========================================

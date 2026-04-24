@@ -10,6 +10,7 @@ exports.listarAutores = async (req, res) => {
 };
 
 // ADICIONE ESTAS TRÊS FUNÇÕES ABAIXO:
+
 exports.cadastrarAutor = async (req, res) => {
   try {
     const id = await Autor.criar(req.body);

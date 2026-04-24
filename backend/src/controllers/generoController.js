@@ -1,5 +1,6 @@
 const Genero = require('../models/Genero');
 
+
 // 1. Listar
 exports.listarGeneros = async (req, res) => {
   try {
