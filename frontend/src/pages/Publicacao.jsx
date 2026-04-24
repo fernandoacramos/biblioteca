@@ -5,7 +5,7 @@ import {
     Loader2, ArrowLeft, BookOpen, ChevronLeft, ChevronRight 
 } from 'lucide-react';
 
-export default function Publicacoes() {
+export default function Publicacao() {
     const [publicacoes, setPublicacoes] = useState([]);
     const [generos, setGeneros] = useState([]);
     const [autores, setAutores] = useState([]);

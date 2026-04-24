@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const autorController = require('../controllers/autorController');
+const autorController = require('../controllers/AutorController');
 const { autenticar } = require('../middleware/auth');
 
 // Rota de listagem (já existia)

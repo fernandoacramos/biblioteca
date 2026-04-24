@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const generoController = require('../controllers/generoController');
+const generoController = require('../controllers/GeneroController');
 
 // 1. Correção aqui: extraindo a função 'autenticar' usando chaves { }
 const { autenticar } = require('../middleware/auth'); 

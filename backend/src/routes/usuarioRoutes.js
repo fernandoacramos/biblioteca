@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const usuarioController = require('../controllers/usuarioController');
+const usuarioController = require('../controllers/UsuarioController');
 const { autenticar, autorizar } = require('../middleware/auth'); 
 
 // 1. Exige que esteja logado

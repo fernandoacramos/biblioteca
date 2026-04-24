@@ -10,7 +10,7 @@ import { useAuth } from '../context/AuthContext'
 // Itens do Menu Lateral
 const navItems = [
   { to: '/dashboard',   label: 'Dashboard',   Icon: LayoutDashboard },
-  { to: '/livros',      label: 'Publicações', Icon: BookMarked },
+  { to: '/publicacoes', label: 'Publicações', Icon: BookMarked },
   { to: '/autores',     label: 'Autores',     Icon: Users },
   { to: '/estoque',     label: 'Estoque',     Icon: Warehouse },
   { to: '/escolas',     label: 'Escolas',     Icon: School },

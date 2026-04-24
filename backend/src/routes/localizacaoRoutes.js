@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const localizacaoController = require('../controllers/localizacaoController');
+const localizacaoController = require('../controllers/LocalizacaoController');
 const { autenticar } = require('../middleware/auth');
 
 // Rotas protegidas por autenticação

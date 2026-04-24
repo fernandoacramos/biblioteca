@@ -6,7 +6,7 @@ import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Usuarios from './pages/Usuarios'
 import Generos from './pages/Generos' 
-import Publicacoes from './pages/Publicacoes' // ✅ Importação do componente real
+import Publicacao from './pages/Publicacao' // ✅ Importação do componente real
 import Autores from './pages/Autores'; // Importe a nova página
 import Localizacao from './pages/Localizacao'; // Importe a nova página
 
@@ -42,7 +42,7 @@ export default function App() {
             <Route path="/dashboard" element={<AppLayout><Dashboard /></AppLayout>} />
             
             {/* ✅ Gestão de Publicações (AGORA CONECTADO) */}
-            <Route path="/livros" element={<AppLayout><Publicacoes /></AppLayout>} />
+            <Route path="/publicacoes" element={<AppLayout><Publicacao /></AppLayout>} />
             
             {/* ✅ Gestão de Gêneros */}
             <Route path="/generos" element={<AppLayout><Generos /></AppLayout>} />
