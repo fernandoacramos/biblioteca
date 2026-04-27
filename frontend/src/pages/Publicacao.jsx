@@ -126,7 +126,7 @@ export default function Publicacao() {
                     </div>
                 </div>
                 {view === 'list' ? (
-                    <button onClick={handleNovo} className="bg-stone-900 hover:bg-black text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-lg text-sm">
+                    <button onClick={handleNovo} className="bg-amber-600 hover:bg-black text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-lg text-sm">
                         <BookPlus size={18} /> Nova Publicação
                     </button>
                 ) : (
