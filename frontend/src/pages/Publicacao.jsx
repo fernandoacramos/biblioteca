@@ -126,7 +126,7 @@ export default function Publicacao() {
                     </div>
                 </div>
                 {view === 'list' ? (
-                    <button onClick={handleNovo} className="bg-amber-600 hover:bg-black text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all shadow-lg text-sm">
+                    <button onClick={handleNovo} className="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-xl  flex items-center gap-2 transition-all shadow-lg text-sm">
                         <BookPlus size={18} /> Nova Publicação
                     </button>
                 ) : (
@@ -325,7 +325,7 @@ export default function Publicacao() {
                         </div>
 
                         <div className="flex gap-4 pt-6 border-t border-stone-100">
-                            <button type="submit" disabled={isSubmitting} className="flex-1 bg-amber-600 hover:bg-amber-700 text-white py-4 rounded-xl font-bold uppercase tracking-widest text-xs transition-all flex justify-center items-center gap-3 shadow-lg disabled:opacity-50">
+                            <button type="submit" disabled={isSubmitting} className="flex-1 bg-amber-600 hover:bg-amber-700 text-white py-4 rounded-xl uppercase tracking-widest text-xs transition-all flex justify-center items-center gap-3 shadow-lg disabled:opacity-50">
                                 {isSubmitting ? <Loader2 className="animate-spin" /> : <CheckCircle2 size={18} />}
                                 Finalizar Registro
                             </button>

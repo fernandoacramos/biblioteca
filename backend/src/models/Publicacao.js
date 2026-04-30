@@ -1,6 +1,7 @@
 const db = require('../config/database');
 
 class Publicacao {
+  
   static async buscarTodas() {
     const sql = `
       SELECT p.*, g.nome as genero_nome, a.nome as autor_nome, l.descricao as localizacao_nome
@@ -8,6 +9,7 @@ class Publicacao {
       LEFT JOIN genero g ON p.id_genero = g.id_genero
       LEFT JOIN autores a ON p.id_autor = a.id_autor
       LEFT JOIN localizacoes l ON p.id_localizacao = l.id_localizacao
+      WHERE p.deletado_em IS NULL -- 👈 Filtro para ignorar deletados
       ORDER BY p.id_publicacao DESC
     `;
     const [linhas] = await db.query(sql);
@@ -57,10 +59,11 @@ class Publicacao {
     return resultado.affectedRows > 0;
   }
 
-  static async excluir(id) {
-      const sql = 'DELETE FROM publicacoes WHERE id_publicacao = ?';
-      const [resultado] = await db.query(sql, [id]);
-  return resultado.affectedRows > 0;
-}
+    static async excluir(id) {
+    // 👈 Alterado de DELETE para UPDATE para manter o histórico
+    const sql = 'UPDATE publicacoes SET deletado_em = NOW() WHERE id_publicacao = ?';
+    const [resultado] = await db.query(sql, [id]);
+    return resultado.affectedRows > 0;
+  }
 }
 module.exports = Publicacao;

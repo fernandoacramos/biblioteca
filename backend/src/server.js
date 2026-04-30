@@ -11,6 +11,7 @@ const usuarioRoutes     = require('./routes/usuarioRoutes');     // Gerencia Usu
 const publicacoesRoutes = require('./routes/publicacoesRoutes'); // Gerencia o Acervo (Livros)
 const autorRoutes       = require('./routes/autorRoutes');
 const localizacaoRoutes = require('./routes/localizacaoRoutes');
+const emprestimoRoutes  = require('./routes/emprestimoRoutes');
 
 const app  = express(); // Inicializa a aplicação Express
 const PORT = process.env.PORT || 3001; // Define a porta (3001 ou a do ambiente de hospedagem)
@@ -52,6 +53,7 @@ app.use('/api/usuarios', usuarioRoutes);  // Ex: GET /api/usuarios
 app.use('/api/publicacoes', publicacoesRoutes); // Ex: POST /api/publicacoes (Novo módulo)
 app.use('/api/autores', autorRoutes);
 app.use('/api/localizacao', localizacaoRoutes);
+app.use('/api/emprestimos', emprestimoRoutes);
 // ── TRATAMENTO DE ERROS E ROTAS INEXISTENTES ────────────────────────────────
 
 // Middleware para capturar rotas 404 (Quando o usuário tenta acessar algo que não existe)

@@ -115,7 +115,7 @@ export default function Generos() {
         <button 
           // [NOVO] Usamos a função de limpar ao fechar/cancelar
           onClick={() => mostrarForm ? fecharELimparFormulario() : setMostrarForm(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition-colors shadow-sm"
+          className="flex items-center gap-2 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm"
         >
           {mostrarForm ? <X size={18} /> : <Plus size={18} />}
           {/* [NOVO] Título muda baseado se estamos editando ou criando */}

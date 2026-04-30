@@ -84,7 +84,7 @@ export default function Localizacao() {
                 {!mostrarFormulario && (
                     <button 
                         onClick={() => setMostrarFormulario(true)}
-                        className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-lg font-bold text-sm transition-all shadow-sm active:scale-95"
+                        className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-lg  text-sm transition-all shadow-sm active:scale-95"
                     >
                         <Plus size={18} /> Nova Localização
                     </button>

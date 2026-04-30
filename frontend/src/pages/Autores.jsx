@@ -90,7 +90,7 @@ export default function Autores() {
                 {!mostrarFormulario && (
                     <button 
                         onClick={() => setMostrarFormulario(true)}
-                        className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-lg font-bold text-sm transition-all shadow-sm active:scale-95"
+                        className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-lg  text-sm transition-all shadow-sm active:scale-95"
                     >
                         <Plus size={18} /> Novo Autor
                     </button>
@@ -147,7 +147,7 @@ export default function Autores() {
                             </button>
                             <button 
                                 type="submit" disabled={isSubmitting}
-                                className="flex items-center gap-2 bg-stone-900 hover:bg-black text-white px-8 py-3 rounded-xl font-bold text-xs uppercase tracking-widest transition-all shadow-lg active:scale-95 disabled:opacity-50"
+                                className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-xl font-bold text-xs uppercase tracking-widest transition-all shadow-lg active:scale-95 disabled:opacity-50"
                             >
                                 {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
                                 {formData.id_autor ? 'Salvar Alterações' : 'Cadastrar Autor'}

@@ -10,11 +10,11 @@ class Usuario {
   // Busca o usuário pelo e-mail (usado no Login)
   static async findByEmail(email) {
     const [linhas] = await db.query(
-      'SELECT * FROM usuario WHERE email = ? AND ativo = 1', 
-      [email]
+        'SELECT * FROM usuario WHERE email = ? AND deletado_em IS NULL', 
+        [email]
     );
     return linhas[0];
-  }
+}
 
   // ─── NOVA FUNÇÃO: Busca o usuário pelo ID (usado para manter o usuário logado) ───
   static async findById(id) {
@@ -45,13 +45,11 @@ class Usuario {
 
   // Buscar todos
   static async buscarTodos() {
-    // 💡 ATUALIZAÇÃO: Adicionamos cpf, status, data_nascimento e observacoes no SELECT
     const [linhas] = await db.query(
-      `SELECT id_usuario, nome, email, telefone, cpf, tipo, matricula, status, data_nascimento, observacoes, ativo, created_at 
-       FROM usuario WHERE ativo = 1 ORDER BY nome ASC`
+        'SELECT id_usuario, nome, email, tipo, status FROM usuario WHERE deletado_em IS NULL'
     );
     return linhas;
-  }
+}
 
   // Criar novo usuário
   static async criar(dados) {
@@ -107,14 +105,13 @@ class Usuario {
   }
 
   // Exclusão lógica
-  static async deletar(id_usuario) {
-    // 💡 ATUALIZAÇÃO: Além de ativo = 0, agora também muda o status para 'inativo'
+ static async deletar(id) {
     const [resultado] = await db.query(
-      "UPDATE usuario SET ativo = 0, status = 'inativo' WHERE id_usuario = ?", 
-      [id_usuario]
+        'UPDATE usuario SET deletado_em = NOW(), status = "INATIVO" WHERE id_usuario = ?',
+        [id]
     );
     return resultado.affectedRows > 0;
-  }
+}
 }
 
 module.exports = Usuario;

@@ -9,7 +9,8 @@ import Generos from './pages/Generos'
 import Publicacao from './pages/Publicacao' // ✅ Importação do componente real
 import Autores from './pages/Autores'; // Importe a nova página
 import Localizacao from './pages/Localizacao'; // Importe a nova página
-
+import Emprestimos from './pages/Emprestimos';
+import NovoEmprestimo from './pages/NovoEmprestimo';
 // Placeholder para módulos que ainda serão desenvolvidos no futuro
 const Placeholder = ({ titulo }) => (
   <div className="flex items-center justify-center h-64">
@@ -55,6 +56,11 @@ export default function App() {
 
             {/* Gestão de Localização */}
             <Route path="/localizacao" element={<AppLayout><Localizacao /></AppLayout>} />
+
+            {/* Gestão de Empréstimo */}
+            <Route path="/emprestimos" element={<AppLayout><Emprestimos /></AppLayout>} />
+            <Route path="/emprestimos/novo" element={<AppLayout><NovoEmprestimo /></AppLayout>} />
+            
 
 
             {/* Módulos que continuam em desenvolvimento */}
