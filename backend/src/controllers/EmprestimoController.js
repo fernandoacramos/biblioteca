@@ -1,51 +1,75 @@
-// Importa o Model 'Emprestimo', que contém as queries SQL
 const Emprestimo = require('../models/Emprestimo');
 
+/**
+ * CONTROLADOR DE EMPRÉSTIMOS
+ * Gerencia o cabeçalho (emprestimo) e os itens (emprestimo_itens)
+ */
+
 // ==========================================
-// 1. LISTAR EMPRÉSTIMOS (GET)
+// 1. LISTAR (GET)
 // ==========================================
 exports.listarEmprestimos = async (req, res) => {
   try {
-    // Busca registros com JOIN (usuario e publicacao) definidos no Model
+    const { id } = req.params;
+
+    // Se houver um ID na URL, buscamos os LIVROS daquele empréstimo específico
+    if (id) {
+      const itens = await Emprestimo.buscarItens(id);
+      return res.status(200).json(itens);
+    }
+
+    // Caso contrário, buscamos a lista de todos os empréstimos (Cabeçalhos)
     const emprestimos = await Emprestimo.buscarTodos();
+      
     res.status(200).json(emprestimos);
   } catch (erro) {
-    console.error('Erro ao listar empréstimos:', erro);
-    res.status(500).json({ mensagem: 'Erro interno ao buscar empréstimos.' });
+    console.error('❌ Erro ao listar empréstimos:', erro);
+    res.status(500).json({ 
+      success: false, 
+      mensagem: 'Erro interno ao buscar dados no servidor.' 
+    });
   }
 };
 
 // ==========================================
-// 2. CRIAR EMPRÉSTIMO (POST)
+// 2. CRIAR NOVO EMPRÉSTIMO (POST)
 // ==========================================
 exports.criarEmprestimo = async (req, res) => {
-  const { id_usuario, id_publicacao, id_estoque } = req.body;
-
-  if (!id_usuario || !id_publicacao || !id_estoque) {
-    return res.status(400).json({ mensagem: 'Usuário, publicação e estoque são obrigatórios.' });
-  }
-
   try {
-    // Define devolução padrão para daqui a 7 dias
-    const dataEntrega = new Date();
-    dataEntrega.setDate(dataEntrega.getDate() + 7);
-    const dataPrevistaFormatada = dataEntrega.toISOString().split('T')[0];
+    console.log("📥 Requisição recebida para novo empréstimo:", JSON.stringify(req.body, null, 2));
 
-    const novoId = await Emprestimo.criar({ 
-      id_usuario, 
-      id_publicacao, 
-      id_estoque, 
-      data_prevista_devolucao: dataPrevistaFormatada 
-    });
+    const { id_usuario, itens } = req.body;
+
+    if (!id_usuario) {
+      return res.status(400).json({ 
+        success: false, 
+        mensagem: 'O campo Usuário é obrigatório.' 
+      });
+    }
+
+    if (!itens || !Array.isArray(itens) || itens.length === 0) {
+      return res.status(400).json({ 
+        success: false, 
+        mensagem: 'É necessário adicionar pelo menos um livro ao empréstimo.' 
+      });
+    }
+
+    const idGerado = await Emprestimo.criar(req.body);
     
     res.status(201).json({ 
+      success: true, 
       mensagem: 'Empréstimo registrado com sucesso!',
-      id_emprestimo: novoId,
-      data_prevista_devolucao: dataPrevistaFormatada
+      id: idGerado 
     });
+
   } catch (erro) {
-    console.error('Erro ao criar empréstimo:', erro);
-    res.status(500).json({ mensagem: 'Erro interno ao registrar empréstimo.' });
+    console.error('❌ Erro Crítico na Gravação:', erro.message);
+    
+    res.status(500).json({ 
+      success: false, 
+      mensagem: 'Erro ao processar empréstimo no banco de dados.',
+      detalhes: erro.message 
+    });
   }
 };
 
@@ -53,79 +77,78 @@ exports.criarEmprestimo = async (req, res) => {
 // 3. REGISTRAR DEVOLUÇÃO (PATCH)
 // ==========================================
 exports.registrarDevolucao = async (req, res) => {
-  const { id } = req.params;
-
   try {
-    const emprestimo = await Emprestimo.findById(id);
-    if (!emprestimo) return res.status(404).json({ mensagem: 'Empréstimo não encontrado.' });
-
-    const dataHoje = new Date();
-    const dataDevolucaoReal = dataHoje.toISOString().split('T')[0];
-    const dataPrevista = new Date(emprestimo.data_prevista_devolucao);
-
-    // Cálculo da multa: 2.00 por cada dia de atraso
-    let multa = 0.00;
-    if (dataHoje > dataPrevista) {
-      const diffDias = Math.ceil(Math.abs(dataHoje - dataPrevista) / (1000 * 60 * 60 * 24));
-      multa = diffDias * 2.00;
+    const { idItem } = req.params; 
+    
+    if (!idItem) {
+      return res.status(400).json({ mensagem: 'ID do item não fornecido.' });
     }
 
-    await Emprestimo.registrarDevolucao(id, {
-      data_devolucao_real: dataDevolucaoReal,
-      status: 'DEVOLVIDO',
-      multa_valor: multa
+    const sucesso = await Emprestimo.registrarDevolucaoItem(idItem);
+    
+    if (sucesso) {
+      res.status(200).json({ 
+        success: true, 
+        mensagem: 'Devolução registrada com sucesso!' 
+      });
+    } else {
+      res.status(404).json({ 
+        success: false, 
+        mensagem: 'Item não encontrado ou já devolvido.' 
+      });
+    }
+  } catch (erro) {
+    console.error('❌ Erro na devolução:', erro);
+    res.status(500).json({ mensagem: 'Erro interno ao registrar devolução.' });
+  }
+};
+
+// ==========================================
+// 4. ATUALIZAR EMPRÉSTIMO (PUT)
+// ==========================================
+exports.atualizarEmprestimo = async (req, res) => {
+  try {
+    console.log("🔄 Dados recebidos para atualização:", req.body);
+    const { id } = req.params;
+    const { id_usuario, itens } = req.body; 
+
+    if (!itens || itens.length === 0) {
+      return res.status(400).json({ mensagem: 'O empréstimo deve ter pelo menos um livro.' });
+    }
+
+    // Chama o model para realizar a atualização.
+    // Certifique-se de que a função Emprestimo.atualizar existe no seu model.
+    await Emprestimo.atualizar(id, id_usuario, itens);
+
+    res.status(200).json({ 
+      success: true, 
+      mensagem: 'Empréstimo atualizado com sucesso!' 
     });
-
-    res.status(200).json({ mensagem: 'Devolução realizada!', multa_aplicada: multa });
   } catch (erro) {
-    console.error('Erro na devolução:', erro);
-    res.status(500).json({ mensagem: 'Erro interno ao processar devolução.' });
-  }
-};
-// ==========================================
-// 4. RENOVAR EMPRÉSTIMO (PATCH)
-// ==========================================
-exports.renovarEmprestimo = async (req, res) => {
-  const { id } = req.params;
-  try {
-    const emprestimo = await Emprestimo.findById(id);
-    if (!emprestimo) return res.status(404).json({ mensagem: 'Empréstimo não encontrado.' });
-
-    if (emprestimo.num_renovacoes >= 2) {
-      return res.status(400).json({ mensagem: 'Limite de renovações atingido.' });
-    }
-
-    if (new Date() > new Date(emprestimo.data_prevista_devolucao)) {
-      return res.status(400).json({ mensagem: 'Não é possível renovar um empréstimo atrasado.' });
-    }
-
-    const novaData = new Date(emprestimo.data_prevista_devolucao);
-    novaData.setDate(novaData.getDate() + 7);
-    const dataFormatada = novaData.toISOString().split('T')[0];
-
-    // ✅ CORREÇÃO: Usa o método do Model em vez de db.query
-    await Emprestimo.renovar(id, dataFormatada);
-
-    res.status(200).json({ mensagem: 'Empréstimo renovado!', nova_data: dataFormatada });
-  } catch (erro) {
-    console.error('Erro ao renovar:', erro);
-    res.status(500).json({ mensagem: 'Erro interno ao renovar.' });
+    console.error('❌ Erro ao atualizar:', erro);
+    res.status(500).json({ mensagem: 'Erro interno ao atualizar empréstimo.' });
   }
 };
 
 // ==========================================
-// 5. DELETAR EMPRÉSTIMO (DELETE)
+// 5. EXCLUIR REGISTRO (DELETE)
 // ==========================================
 exports.deletarEmprestimo = async (req, res) => {
-  const { id } = req.params;
   try {
-    // ✅ CORREÇÃO: Usa o método do Model em vez de db.query
+    const { id } = req.params;
+    
     const sucesso = await Emprestimo.deletar(id);
-    if (!sucesso) return res.status(404).json({ mensagem: 'Registro não encontrado.' });
-    res.status(200).json({ mensagem: 'Registro de empréstimo excluído com sucesso.' });
+    
+    if (sucesso) {
+      res.status(200).json({ 
+        success: true, 
+        mensagem: 'Registro de empréstimo excluído com sucesso.' 
+      });
+    } else {
+      res.status(404).json({ mensagem: 'Empréstimo não encontrado.' });
+    }
   } catch (erro) {
-    console.error('Erro ao deletar:', erro);
-    res.status(500).json({ mensagem: 'Erro interno ao deletar.' });
+    console.error('❌ Erro ao excluir:', erro);
+    res.status(500).json({ mensagem: 'Erro interno ao excluir registro.' });
   }
 };
-

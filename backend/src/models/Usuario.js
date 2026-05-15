@@ -44,11 +44,12 @@ class Usuario {
   // ==========================================
 
   // Buscar todos
-  static async buscarTodos() {
-    const [linhas] = await db.query(
-        'SELECT id_usuario, nome, email, tipo, status FROM usuario WHERE deletado_em IS NULL'
-    );
-    return linhas;
+ static async buscarTodos() {
+  // Adicionamos as novas colunas na busca
+  const [linhas] = await db.query(
+    'SELECT id_usuario, nome, email, telefone, cpf, tipo, matricula, status, data_nascimento, observacoes FROM usuario WHERE deletado_em IS NULL ORDER BY nome ASC'
+  );
+  return linhas;
 }
 
   // Criar novo usuário

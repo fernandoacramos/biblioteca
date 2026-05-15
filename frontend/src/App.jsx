@@ -11,6 +11,8 @@ import Autores from './pages/Autores'; // Importe a nova página
 import Localizacao from './pages/Localizacao'; // Importe a nova página
 import Emprestimos from './pages/Emprestimos';
 import NovoEmprestimo from './pages/NovoEmprestimo';
+import EditarEmprestimo from './pages/EditarEmprestimo';
+
 // Placeholder para módulos que ainda serão desenvolvidos no futuro
 const Placeholder = ({ titulo }) => (
   <div className="flex items-center justify-center h-64">
@@ -39,39 +41,40 @@ export default function App() {
           {/* ─── ROTAS PROTEGIDAS (REQUER LOGIN) ───────────────── */}
           <Route element={<PrivateRoute />}>
             
-            {/* Dashboard Principal */}
-            <Route path="/dashboard" element={<AppLayout><Dashboard /></AppLayout>} />
-            
-            {/* ✅ Gestão de Publicações (AGORA CONECTADO) */}
-            <Route path="/publicacoes" element={<AppLayout><Publicacao /></AppLayout>} />
-            
-            {/* ✅ Gestão de Gêneros */}
-            <Route path="/generos" element={<AppLayout><Generos /></AppLayout>} />
-            
-            {/* Gestão de Usuários */}
-            <Route path="/usuarios" element={<AppLayout><Usuarios /></AppLayout>} />
-            
-            {/* Gestão de Autores */}
-            <Route path="/autores" element={<AppLayout><Autores /></AppLayout>} />
+                    {/* Dashboard Principal */}
+                    <Route path="/dashboard" element={<AppLayout><Dashboard /></AppLayout>} />
+                    
+                    {/* ✅ Gestão de Publicações (AGORA CONECTADO) */}
+                    <Route path="/publicacoes" element={<AppLayout><Publicacao /></AppLayout>} />
+                    
+                    {/* ✅ Gestão de Gêneros */}
+                    <Route path="/generos" element={<AppLayout><Generos /></AppLayout>} />
+                    
+                    {/* Gestão de Usuários */}
+                    <Route path="/usuarios" element={<AppLayout><Usuarios /></AppLayout>} />
+                    
+                    {/* Gestão de Autores */}
+                    <Route path="/autores" element={<AppLayout><Autores /></AppLayout>} />
 
-            {/* Gestão de Localização */}
-            <Route path="/localizacao" element={<AppLayout><Localizacao /></AppLayout>} />
+                    {/* Gestão de Localização */}
+                    <Route path="/localizacao" element={<AppLayout><Localizacao /></AppLayout>} />
 
-            {/* Gestão de Empréstimo */}
-            <Route path="/emprestimos" element={<AppLayout><Emprestimos /></AppLayout>} />
-            <Route path="/emprestimos/novo" element={<AppLayout><NovoEmprestimo /></AppLayout>} />
-            
+                    {/* Gestão de Empréstimo */}
+                    <Route path="/emprestimos" element={<AppLayout><Emprestimos /></AppLayout>} />
+                    <Route path="/emprestimos/novo" element={<AppLayout><NovoEmprestimo /></AppLayout>} />
+                    
+                    {/* NOVA ROTA: Rota de edição que recebe o ID como parâmetro dinâmico (:id) */}
+                    <Route path="/emprestimos/editar/:id" element={<AppLayout><EditarEmprestimo /></AppLayout>} />
+                    
+                    {/* Módulos que continuam em desenvolvimento */}
+                    <Route path="/estoque" element={<AppLayout><Placeholder titulo="Estoque" /></AppLayout>} />
+                    <Route path="/emprestimos" element={<AppLayout><Placeholder titulo="Empréstimos" /></AppLayout>} />
 
-
-            {/* Módulos que continuam em desenvolvimento */}
-            <Route path="/estoque" element={<AppLayout><Placeholder titulo="Estoque" /></AppLayout>} />
-            <Route path="/emprestimos" element={<AppLayout><Placeholder titulo="Empréstimos" /></AppLayout>} />
-
-            {/* Rotas restritas para Admin / Bibliotecário */}
-            <Route element={<PrivateRoute tiposPermitidos={['admin', 'bibliotecario']} />}>
-              <Route path="/escolas" element={<AppLayout><Placeholder titulo="Escolas" /></AppLayout>} />
-            </Route>
-            
+                    {/* Rotas restritas para Admin / Bibliotecário */}
+                    <Route element={<PrivateRoute tiposPermitidos={['admin', 'bibliotecario']} />}>
+                      <Route path="/escolas" element={<AppLayout><Placeholder titulo="Escolas" /></AppLayout>} />
+                    </Route>
+                    
           </Route>
 
           {/* ─── ROTA DE REDIRECIONAMENTO (404) ────────────────── */}

@@ -34,7 +34,7 @@ export default function Sidebar({ children }) {
   // Define os itens baseados no tipo do usuário logado
   const visibleItems = isAdmin 
     ? navItems 
-    : navItems.filter(n => ['/dashboard', '/livros', '/emprestimos'].includes(n.to))
+    : navItems.filter(n => ['/dashboard', '/usuarios', '/emprestimos', '/publicacoes'].includes(n.to))
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-stone-900 text-stone-300">

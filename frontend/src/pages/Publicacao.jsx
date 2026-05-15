@@ -121,7 +121,7 @@ export default function Publicacao() {
                 <div className="flex items-center gap-4">
                     <div className="p-3 bg-amber-50 text-amber-600 rounded-2xl"><BookOpen size={28} /></div>
                     <div>
-                        <h1 className="text-2xl font-bold text-stone-800">Acervo Bibliográfico</h1>
+                        <h1 className="text-2xl text-stone-800">Acervo Bibliográfico</h1>
                         <p className="text-sm text-stone-500">Gestão completa de publicações</p>
                     </div>
                 </div>

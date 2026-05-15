@@ -104,9 +104,10 @@ export default function Generos() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
+   <div className="p-6 max-w-[1400px] mx-auto space-y-6">
+    
       {/* Cabeçalho */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="flex justify-between items-center bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
         <div>
           <h1 className="text-2xl font-display font-semibold text-gray-800">Gêneros Literários</h1>
           <p className="text-sm text-stone-500 mt-1">Gerencie as categorias dos livros da biblioteca.</p>

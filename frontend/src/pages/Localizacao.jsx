@@ -76,9 +76,9 @@ export default function Localizacao() {
     return (
         <div className="p-6 md:p-10 max-w-[1600px] mx-auto space-y-8 animate-in fade-in duration-500">
             {/* Cabeçalho */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-6">
+            <div className="flex justify-between items-center bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
                 <div>
-                    <h1 className="text-3xl font-bold text-stone-900 tracking-tight">Localizações</h1>
+                    <h1 className="text-3xl text-stone-900 tracking-tight">Localizações</h1>
                     <p className="text-stone-500 mt-1">Organização física do acervo (Estantes, Salas, Setores).</p>
                 </div>
                 {!mostrarFormulario && (
